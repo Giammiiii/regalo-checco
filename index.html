@@ -1,0 +1,630 @@
+
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Auguri Checco ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    overflow: hidden;
+    font-family: 'Segoe UI', sans-serif;
+
+    background:
+        radial-gradient(circle at 20% 20%, #fff1f7 0%, transparent 35%),
+        radial-gradient(circle at 80% 30%, #e8e1ff 0%, transparent 35%),
+        linear-gradient(135deg, #fce4ec, #e8dfff, #dff6ff);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* SFONDO */
+
+.background {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.star {
+    position: absolute;
+    color: white;
+    font-size: 20px;
+    opacity: 0.7;
+    animation: twinkle 3s infinite ease-in-out;
+}
+
+@keyframes twinkle {
+    0%, 100% {
+        opacity: 0.2;
+        transform: scale(0.7);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.2);
+    }
+}
+
+/* INTRO */
+
+.intro {
+    position: absolute;
+    top: 10%;
+    width: 100%;
+    text-align: center;
+    color: #a45b83;
+    animation: fadeIn 2s ease;
+}
+
+.intro h1 {
+    font-size: clamp(30px, 7vw, 48px);
+    font-weight: 800;
+}
+
+.intro p {
+    margin-top: 15px;
+    font-size: 16px;
+    color: #926b94;
+}
+
+/* PALLONCINO */
+
+.balloon-wrapper {
+    position: absolute;
+    bottom: -400px;
+
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+
+    animation: rise 4s cubic-bezier(.2,.8,.3,1) forwards;
+}
+
+@keyframes rise {
+    0% {
+        bottom: -400px;
+        transform: rotate(-8deg);
+    }
+
+    70% {
+        bottom: 30%;
+        transform: rotate(5deg);
+    }
+
+    100% {
+        bottom: 25%;
+        transform: rotate(0deg);
+    }
+}
+
+.balloon-wrapper.floating {
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0) rotate(-3deg);
+    }
+
+    50% {
+        transform: translateY(-18px) rotate(3deg);
+    }
+}
+
+.balloon {
+    width: 220px;
+    height: 270px;
+
+    border-radius: 50% 50% 45% 45%;
+
+    background:
+        radial-gradient(ellipse at 30% 25%,
+        #ffc6e0 0%,
+        #ff79b7 25%,
+        #e84393 65%,
+        #b51e68 100%);
+
+    box-shadow:
+        inset -18px -20px 30px rgba(100,0,50,0.2),
+        inset 10px 10px 20px rgba(255,255,255,0.3),
+        0 25px 45px rgba(180,50,120,0.2);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    cursor: pointer;
+    position: relative;
+
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    user-select: none;
+}
+
+.balloon::before {
+    content: "";
+    position: absolute;
+    left: 35px;
+    top: 35px;
+
+    width: 35px;
+    height: 75px;
+
+    background: rgba(255,255,255,0.35);
+    border-radius: 50%;
+
+    transform: rotate(30deg);
+}
+
+.balloon::after {
+    content: "";
+    position: absolute;
+    bottom: -16px;
+
+    border-left: 12px solid transparent;
+    border-right: 12px solid transparent;
+    border-top: 20px solid #b51e68;
+}
+
+.balloon-text {
+    color: white;
+    text-align: center;
+    font-size: 32px;
+    font-weight: 900;
+
+    text-shadow: 0 3px 8px rgba(100,0,50,0.3);
+    transform: rotate(-5deg);
+
+    z-index: 2;
+}
+
+.string {
+    height: 130px;
+    width: 2px;
+
+    background: linear-gradient(#c47aab, transparent);
+}
+
+/* INVITO */
+
+.hint {
+    position: absolute;
+    bottom: 12%;
+
+    color: #986a92;
+    font-size: 17px;
+    text-align: center;
+
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    50% {
+        opacity: 0.45;
+    }
+}
+
+/* SCOPPIO */
+
+.balloon-wrapper.pop {
+    animation: pop 0.35s ease forwards !important;
+}
+
+@keyframes pop {
+    0% {
+        transform: scale(1);
+        opacity: 1;
+    }
+
+    40% {
+        transform: scale(1.4);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(0);
+        opacity: 0;
+    }
+}
+
+/* SORPRESA */
+
+.surprise {
+    position: fixed;
+    inset: 0;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+
+    padding: 25px 15px;
+    padding-top: 7vh;
+
+    text-align: center;
+
+    opacity: 0;
+    visibility: hidden;
+
+    overflow-y: auto;
+
+    transition: opacity 1.5s ease;
+
+    z-index: 5;
+}
+
+.surprise.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.message {
+    font-size: clamp(25px, 6vw, 42px);
+    font-weight: 800;
+
+    line-height: 1.4;
+    color: #a14378;
+
+    text-shadow: 0 3px 15px rgba(255,255,255,0.8);
+
+    margin-bottom: 25px;
+    max-width: 650px;
+}
+
+/* PDF */
+
+.pdf-frame {
+    width: min(90vw, 750px);
+    height: 60vh;
+    min-height: 300px;
+
+    padding: 8px;
+    border-radius: 20px;
+
+    background: rgba(255,255,255,0.8);
+
+    box-shadow:
+        0 15px 40px rgba(130,70,130,0.25);
+
+    transform: scale(0.7) translateY(30px);
+    opacity: 0;
+
+    transition: all 1.5s ease 0.4s;
+}
+
+.surprise.show .pdf-frame {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+}
+
+.pdf-frame iframe {
+    width: 100%;
+    height: 100%;
+
+    border: none;
+    border-radius: 14px;
+    background: white;
+}
+
+/* BOTTONE PDF */
+
+.pdf-button {
+    margin-top: 20px;
+
+    padding: 14px 28px;
+
+    border: none;
+    border-radius: 30px;
+
+    background: linear-gradient(135deg, #e84393, #a14378);
+
+    color: white;
+    font-size: 17px;
+    font-weight: 700;
+
+    text-decoration: none;
+
+    box-shadow: 0 8px 20px rgba(180,50,120,0.2);
+
+    transition: transform 0.2s;
+}
+
+.pdf-button:hover {
+    transform: scale(1.05);
+}
+
+.heart {
+    margin-top: 20px;
+    font-size: 28px;
+    animation: heartbeat 1.5s infinite;
+}
+
+@keyframes heartbeat {
+    50% {
+        transform: scale(1.2);
+    }
+}
+
+/* CORIANDOLI */
+
+.confetti {
+    position: fixed;
+    top: -20px;
+
+    width: 10px;
+    height: 16px;
+
+    pointer-events: none;
+    z-index: 10;
+
+    animation: fall linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(900deg);
+        opacity: 0;
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="background" id="background"></div>
+
+<div class="intro" id="intro">
+    <h1>Una piccola sorpresa... 💗</h1>
+    <p>Qualcosa di speciale ti aspetta</p>
+</div>
+
+<div class="balloon-wrapper" id="balloonWrapper">
+
+    <div class="balloon" id="balloon">
+        <div class="balloon-text">
+            Auguri<br>Checco ❤️
+        </div>
+    </div>
+
+    <div class="string"></div>
+
+</div>
+
+<div class="hint" id="hint">
+    ✨ Tocca il palloncino ✨
+</div>
+
+<div class="surprise" id="surprise">
+
+    <div class="message">
+        Con tanto amore,<br>
+        perché tu ti possa rilassare ❤️
+    </div>
+
+    <div class="pdf-frame">
+        <iframe
+            src="lettera.pdf#toolbar=0&navpanes=0"
+            title="Una sorpresa per Checco">
+        </iframe>
+    </div>
+
+    <a
+        class="pdf-button"
+        href="lettera.pdf"
+        target="_blank"
+        rel="noopener">
+        💌 Apri la sorpresa
+    </a>
+
+    <div class="heart">
+        💗 ✨ 💗
+    </div>
+
+</div>
+
+<script>
+
+// STELLINE
+
+const background = document.getElementById("background");
+
+for (let i = 0; i < 35; i++) {
+
+    const star = document.createElement("div");
+
+    star.className = "star";
+    star.textContent = Math.random() > 0.5 ? "✦" : "✧";
+
+    star.style.left = Math.random() * 100 + "%";
+    star.style.top = Math.random() * 100 + "%";
+
+    star.style.animationDelay = Math.random() * 3 + "s";
+
+    background.appendChild(star);
+
+}
+
+// ELEMENTI
+
+const balloon = document.getElementById("balloon");
+const wrapper = document.getElementById("balloonWrapper");
+const intro = document.getElementById("intro");
+const hint = document.getElementById("hint");
+const surprise = document.getElementById("surprise");
+
+let exploded = false;
+
+// AUDIO
+
+function playSound() {
+
+    const audio = new AudioContext();
+
+    // SCOPPIO
+
+    const noiseBuffer = audio.createBuffer(
+        1,
+        audio.sampleRate * 0.2,
+        audio.sampleRate
+    );
+
+    const data = noiseBuffer.getChannelData(0);
+
+    for (let i = 0; i < data.length; i++) {
+        data[i] = Math.random() * 2 - 1;
+    }
+
+    const noise = audio.createBufferSource();
+    noise.buffer = noiseBuffer;
+
+    const gain = audio.createGain();
+
+    gain.gain.setValueAtTime(0.8, audio.currentTime);
+
+    gain.gain.exponentialRampToValueAtTime(
+        0.001,
+        audio.currentTime + 0.2
+    );
+
+    noise.connect(gain);
+    gain.connect(audio.destination);
+
+    noise.start();
+
+    // CAMPANELLI
+
+    const notes = [659, 784, 1046, 1318, 1046];
+
+    notes.forEach((frequency, i) => {
+
+        const osc = audio.createOscillator();
+        const volume = audio.createGain();
+
+        osc.type = "sine";
+        osc.frequency.value = frequency;
+
+        const start = audio.currentTime + 0.2 + i * 0.18;
+
+        volume.gain.setValueAtTime(0.15, start);
+
+        volume.gain.exponentialRampToValueAtTime(
+            0.001,
+            start + 0.5
+        );
+
+        osc.connect(volume);
+        volume.connect(audio.destination);
+
+        osc.start(start);
+        osc.stop(start + 0.5);
+
+    });
+
+}
+
+// CORIANDOLI
+
+function confetti() {
+
+    const colors = [
+        "#ff4f9a",
+        "#ffd166",
+        "#9b5de5",
+        "#00bbf9",
+        "#ff85a1",
+        "#ffffff"
+    ];
+
+    for (let i = 0; i < 160; i++) {
+
+        const piece = document.createElement("div");
+
+        piece.className = "confetti";
+
+        piece.style.left = Math.random() * 100 + "vw";
+
+        piece.style.background =
+            colors[Math.floor(Math.random() * colors.length)];
+
+        piece.style.animationDuration =
+            (2 + Math.random() * 3) + "s";
+
+        piece.style.animationDelay =
+            Math.random() * 1.2 + "s";
+
+        piece.style.borderRadius =
+            Math.random() > 0.5 ? "50%" : "2px";
+
+        document.body.appendChild(piece);
+
+        setTimeout(() => piece.remove(), 6000);
+
+    }
+
+}
+
+// SCOPPIO DEL PALLONCINO
+
+balloon.addEventListener("click", () => {
+
+    if (exploded) return;
+
+    exploded = true;
+
+    playSound();
+    confetti();
+
+    wrapper.classList.remove("floating");
+    wrapper.classList.add("pop");
+
+    hint.style.display = "none";
+    intro.style.display = "none";
+
+    setTimeout(() => {
+
+        wrapper.style.display = "none";
+
+        surprise.classList.add("show");
+
+    }, 350);
+
+});
+
+// GALLEGGIAMENTO
+
+wrapper.addEventListener("animationend", (event) => {
+
+    if (event.animationName === "rise" && !exploded) {
+        wrapper.classList.add("floating");
+    }
+
+});
+
+</script>
+
+</body>
+</html>
